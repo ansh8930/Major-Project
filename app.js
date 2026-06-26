@@ -55,7 +55,7 @@ app.engine("ejs", ejsMate);
 const store = MongoStore.create({
   mongoUrl: dbUrl,
   crypto: {
-    secret: secret,
+    secret:process.env.SECRET,
   },
   touchAfter: 24 * 3600,
 });
@@ -68,7 +68,7 @@ store.on("error", (err) => {
 
 const sessionOptions = {
   store: store,
-  secret: secret,
+  secret: process.env.SECRET,
   resave: false,
   saveUninitialized: true,
 
@@ -207,6 +207,8 @@ app.use((err, req, res, next) => {
 
 // ================= SERVER =================
 
-app.listen(8080, () => {
-  console.log("Server listening on port 8080");
+const port = process.env.PORT || 8080;
+
+app.listen(port, () => {
+  console.log(`Server listening on port ${port}`);
 });
